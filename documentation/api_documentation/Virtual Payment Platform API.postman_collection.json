@@ -1,0 +1,2058 @@
+{
+	"info": {
+		"_postman_id": "9a4879ce-c420-4ed4-955e-ca9204aa3e13",
+		"name": "Virtual Payment Platform API",
+		"description": "# Virtual Payment Platform API\n\n## Overview\n\nThis API provides endpoints for user authentication, user management, and transaction tracking for a virtual payment platform.\n\n## Authentication\n\nMost endpoints require authentication using JWT tokens.\n\n### How to Authenticate:\n\n1. Register a new user using POST `/auth/register`\n    \n2. Login using POST `/auth/login` to receive a JWT token\n    \n3. Use the token in the Authorization header: `Bearer YOUR_TOKEN`\n    \n4. Tokens expire after 24 hours\n    \n\n## Base URL\n\nDevelopment: `http://localhost:3000/v1/api`\n\n## Common Response Formats\n\n### Success Response\n\n``` json\n{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": { ... }\n}\n\n ```\n\n### Error Response\n\n``` json\n{\n  \"success\": false,\n  \"message\": \"Error description\",\n  \"errors\": [\"Detailed error message\"]\n}\n\n ```",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49640730",
+		"_collection_link": "https://samanthank-3392356.postman.co/workspace/Sam's-Workspace~7a21915c-fd22-401b-840e-5255e64d4870/collection/49640730-9a4879ce-c420-4ed4-955e-ca9204aa3e13?action=share&source=collection_link&creator=49640730"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {\r",
+									"    const response = pm.response.json();\r",
+									"    pm.environment.set(\"token\", response.data.token);\r",
+									"    pm.test(\"Registration successful\", function() {\r",
+									"        pm.expect(response.success).to.be.true;\r",
+									"    });\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"first_name\": \"Samantha\",\r\n  \"last_name\": \"Ngong\",\r\n  \"email\": \"samanthank38@gmail.com\",\r\n  \"phone_number\": \"+237670123456\",\r\n  \"address\": \"Simbock, Yaounde, Cameroon\",\r\n  \"password\": \"Bangtan613\",\r\n  \"language_preference\": \"en\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						},
+						"description": "Create a new user account"
+					},
+					"response": [
+						{
+							"name": "Register User Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"first_name\": \"Samantha\",\r\n  \"last_name\": \"Ngong\",\r\n  \"email\": \"samanthank38@gmail.com\",\r\n  \"phone_number\": \"+237670123456\",\r\n  \"address\": \"Simbock, Yaounde, Cameroon\",\r\n  \"password\": \"Bangtan613\",\r\n  \"language_preference\": \"en\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/auth/register",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"auth",
+										"register"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "451"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"1c3-N8CeQbk36//1OHgrtbeQWetCt4k\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 09:38:52 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"message\": \"Registration successful\",\n    \"data\": {\n        \"user\": {\n            \"id\": \"692427ac25d6f9fdde54179e\",\n            \"first_name\": \"Samantha\",\n            \"last_name\": \"Ngong\",\n            \"email\": \"samanthank38@gmail.com\",\n            \"phone_number\": \"+237670123456\",\n            \"role\": \"user\",\n            \"status\": \"active\",\n            \"language_preference\": \"en\"\n        },\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MjQyN2FjMjVkNmY5ZmRkZTU0MTc5ZSIsImlhdCI6MTc2Mzk3NzEzMiwiZXhwIjoxNzY0NTgxOTMyfQ.txBW9zxzes9JXzNTG3UXMLS8znQIhNo_nj9t4i15lyE\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Login User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {\r",
+									"    const response = pm.response.json();\r",
+									"    pm.environment.set(\"token\", response.data.token);\r",
+									"    pm.test(\"Login successful\", function() {\r",
+									"        pm.expect(response.success).to.be.true;\r",
+									"        pm.expect(response.data.token).to.exist;\r",
+									"    });\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"samanthank38@gmail.com\",\r\n  \"password\": \"Bangtan613\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						},
+						"description": "Authenticate user and receive JWT token"
+					},
+					"response": [
+						{
+							"name": "Login User Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"samanthank38@gmail.com\",\r\n  \"password\": \"Bangtan613\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/auth/login",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "484"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"1e4-1u5cxVm3OF2u2L5Ad67Fnfev/KM\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 09:40:02 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"message\": \"Login successful\",\n    \"data\": {\n        \"user\": {\n            \"id\": \"692427ac25d6f9fdde54179e\",\n            \"first_name\": \"Samantha\",\n            \"last_name\": \"Ngong\",\n            \"email\": \"samanthank38@gmail.com\",\n            \"phone_number\": \"+237670123456\",\n            \"role\": \"user\",\n            \"status\": \"active\",\n            \"language_preference\": \"en\",\n            \"last_login\": \"2025-11-24T09:40:02.831Z\"\n        },\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MjQyN2FjMjVkNmY5ZmRkZTU0MTc5ZSIsImlhdCI6MTc2Mzk3NzIwMiwiZXhwIjoxNzY0NTgyMDAyfQ.IAb0kou0J6_dtJXIRn6ebldOI0DXIrzT18T5ocipcjs\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Profile",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function() {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"User profile returned\", function() {\r",
+									"    const response = pm.response.json();\r",
+									"    pm.expect(response.success).to.be.true;\r",
+									"    pm.expect(response.data.user).to.exist;\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"profile"
+							]
+						},
+						"description": "Get current logged-in user profile"
+					},
+					"response": [
+						{
+							"name": "Get Profile Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/auth/profile",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"auth",
+										"profile"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "351"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"15f-GRLnEoNkYwQcBKhbdw5iy+U378A\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 09:40:54 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"user\": {\n            \"id\": \"692427ac25d6f9fdde54179e\",\n            \"first_name\": \"Samantha\",\n            \"last_name\": \"Ngong\",\n            \"email\": \"samanthank38@gmail.com\",\n            \"phone_number\": \"+237670123456\",\n            \"address\": \"Simbock, Yaounde, Cameroon\",\n            \"role\": \"user\",\n            \"status\": \"active\",\n            \"language_preference\": \"en\",\n            \"last_login\": \"2025-11-24T09:40:02.831Z\",\n            \"createdAt\": \"2025-11-24T09:38:52.086Z\"\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Forgot Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"samanthank38@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/forgot-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"forgot-password"
+							]
+						},
+						"description": "Request password reset link"
+					},
+					"response": [
+						{
+							"name": "Forgot Password Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"samanthangong.sn@gmail.com\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/auth/forgot-password",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"auth",
+										"forgot-password"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "62"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"3e-DSeasdBz+om9ntkjMXv3OVtRa7I\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 08:57:48 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"message\": \"Password reset link sent to email\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"password\": \"Bangtan613\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/reset-password/:resetToken",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"reset-password",
+								":resetToken"
+							],
+							"variable": [
+								{
+									"key": "resetToken",
+									"value": "7323c3871d5b2fb15d6ef992381a1d11f41730c67dfd05ad32aa939c357f1c73"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Reset Password Error Response",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"password\": \"Bangtan613\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/auth/reset-password/:resetToken",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"auth",
+										"reset-password",
+										":resetToken"
+									],
+									"variable": [
+										{
+											"key": "resetToken",
+											"value": "364ae22460369a03edca00d1e6594dfcb648c0b78ecb784a23a9a6ef401c6feb"
+										}
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "60"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"3c-aHIvkprkThrPiDkeSx8SojiAXFs\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 09:43:14 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": false,\n    \"message\": \"Invalid or expired reset token\"\n}"
+						},
+						{
+							"name": "Reset Password Response",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"password\": \"Bangtan613\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/auth/reset-password/:resetToken",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"auth",
+										"reset-password",
+										":resetToken"
+									],
+									"variable": [
+										{
+											"key": "resetToken",
+											"value": "7323c3871d5b2fb15d6ef992381a1d11f41730c67dfd05ad32aa939c357f1c73"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "245"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"f5-u7G8Skss/EPp2WSCHTgCevLM410\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 09:45:03 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"message\": \"Password reset successful\",\n    \"data\": {\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MjQyN2FjMjVkNmY5ZmRkZTU0MTc5ZSIsImlhdCI6MTc2Mzk3NzUwMywiZXhwIjoxNzY0NTgyMzAzfQ.JFkB-EALtNEYA-5B_20QV30PZPufUb9TgYtNmL8p7G4\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Login Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"admin@instapay.cm\",\r\n  \"password\": \"admin123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						},
+						"description": "Authenticate admin and recieve token"
+					},
+					"response": [
+						{
+							"name": "Login Admin Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"admin@instapay.cm\",\r\n  \"password\": \"admin123\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/auth/login",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "476"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"1dc-rMXUs14T6NAULOXb8wd9H3Nz+dk\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 11:03:31 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"message\": \"Login successful\",\n    \"data\": {\n        \"user\": {\n            \"id\": \"69243b5afd52eb8ae916cc5a\",\n            \"first_name\": \"Admin\",\n            \"last_name\": \"Test\",\n            \"email\": \"admin@instapay.cm\",\n            \"phone_number\": \"+237699999999\",\n            \"role\": \"admin\",\n            \"status\": \"active\",\n            \"language_preference\": \"en\",\n            \"last_login\": \"2025-11-24T11:03:31.847Z\"\n        },\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MjQzYjVhZmQ1MmViOGFlOTE2Y2M1YSIsImlhdCI6MTc2Mzk4MjIxMSwiZXhwIjoxNzY0NTg3MDExfQ.w8J0IpUTjAsAxb4Ds-VY_XLLwNNglH3e58kZffkg2rM\"\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "User Management (Admin Only)",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users?page=1&limit=20&status=active&role=user&search=samantha",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "status",
+									"value": "active"
+								},
+								{
+									"key": "role",
+									"value": "user"
+								},
+								{
+									"key": "search",
+									"value": "samantha"
+								}
+							]
+						},
+						"description": "Gets paginated list of all users."
+					},
+					"response": [
+						{
+							"name": "Get All Users Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{adminToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/users?page=1&limit=20&status=active&role=user&search=samantha",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "20"
+										},
+										{
+											"key": "status",
+											"value": "active"
+										},
+										{
+											"key": "role",
+											"value": "user"
+										},
+										{
+											"key": "search",
+											"value": "samantha"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "481"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"1e1-agRGkJ4Cv8PUUwnqVw3xNlS6LlY\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 11:06:27 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"users\": [\n            {\n                \"_id\": \"692427ac25d6f9fdde54179e\",\n                \"first_name\": \"Samantha\",\n                \"last_name\": \"Ngong\",\n                \"email\": \"samanthank38@gmail.com\",\n                \"phone_number\": \"+237670123456\",\n                \"address\": \"Simbock, Yaounde, Cameroon\",\n                \"role\": \"user\",\n                \"status\": \"active\",\n                \"language_preference\": \"en\",\n                \"createdAt\": \"2025-11-24T09:38:52.086Z\",\n                \"updatedAt\": \"2025-11-24T09:45:03.489Z\",\n                \"__v\": 0,\n                \"last_login\": \"2025-11-24T09:40:02.831Z\"\n            }\n        ],\n        \"pagination\": {\n            \"currentPage\": 1,\n            \"totalPages\": 1,\n            \"totalUsers\": 1,\n            \"usersPerPage\": 20\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Single User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "692427ac25d6f9fdde54179e"
+								}
+							]
+						},
+						"description": "Get detailed information about a specific user with statistics"
+					},
+					"response": [
+						{
+							"name": "Get Single User Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{adminToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/users/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "692427ac25d6f9fdde54179e"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "463"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"1cf-VedVreuDiEKpGGbQIILHEUkKl3A\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 11:07:33 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"user\": {\n            \"id\": \"692427ac25d6f9fdde54179e\",\n            \"first_name\": \"Samantha\",\n            \"last_name\": \"Ngong\",\n            \"email\": \"samanthank38@gmail.com\",\n            \"phone_number\": \"+237670123456\",\n            \"address\": \"Simbock, Yaounde, Cameroon\",\n            \"role\": \"user\",\n            \"status\": \"active\",\n            \"language_preference\": \"en\",\n            \"last_login\": \"2025-11-24T09:40:02.831Z\",\n            \"createdAt\": \"2025-11-24T09:38:52.086Z\"\n        },\n        \"statistics\": {\n            \"walletBalance\": 0,\n            \"cardCount\": 0,\n            \"transactions\": [\n                {\n                    \"_id\": \"pending\",\n                    \"count\": 1,\n                    \"totalAmount\": 10000\n                }\n            ]\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Update User Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"status\": \"active\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/users/:id/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								":id",
+								"status"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "692427ac25d6f9fdde54179e"
+								}
+							]
+						},
+						"description": "Suspend or activate user account\n\nValid Statuses:\n\n- active\n    \n- suspended"
+					},
+					"response": [
+						{
+							"name": "Suspend User",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{adminToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"status\": \"suspended\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/users/:id/status",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										":id",
+										"status"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "692427ac25d6f9fdde54179e"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "209"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"d1-hmceYgLEgUi3PvRsGZdOlhZ+/p0\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 11:11:47 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"message\": \"User status updated to suspended\",\n    \"data\": {\n        \"user\": {\n            \"id\": \"692427ac25d6f9fdde54179e\",\n            \"first_name\": \"Samantha\",\n            \"last_name\": \"Ngong\",\n            \"email\": \"samanthank38@gmail.com\",\n            \"status\": \"suspended\"\n        }\n    }\n}"
+						},
+						{
+							"name": "Activate User",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{adminToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"status\": \"active\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/users/:id/status",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										":id",
+										"status"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "692427ac25d6f9fdde54179e"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "203"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"cb-qn+Vr2eQixsUL2UphET1iJ5z+R4\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 11:13:27 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"message\": \"User status updated to active\",\n    \"data\": {\n        \"user\": {\n            \"id\": \"692427ac25d6f9fdde54179e\",\n            \"first_name\": \"Samantha\",\n            \"last_name\": \"Ngong\",\n            \"email\": \"samanthank38@gmail.com\",\n            \"status\": \"active\"\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{adminToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "691f2146e8d50eb4fc48744f"
+								}
+							]
+						},
+						"description": "Permanently delete user and associated data"
+					},
+					"response": [
+						{
+							"name": "Delete User Error Response",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{adminToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/users/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"users",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "691f2146e8d50eb4fc48744f"
+										}
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "44"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"2c-EAnCIFy1uGovyo/FU6KYwnjLgrc\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 11:15:34 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": false,\n    \"message\": \"User not found\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Transactions",
+			"item": [
+				{
+					"name": "Create Transaction",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"type\": \"wallet_topup\",\r\n  \"amount\": 10000,\r\n  \"payment_method\": \"MTN\",\r\n  \"description\": \"Wallet top-up via MTN Mobile Money\",\r\n  \"merchant_name\": \"MTN Cameroon\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/transactions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Creates a new transaction.\n\nTransaction Types:  \n\\- wallet_topup: Top up wallet via mobile money  \n\\- card_funding: Fund virtual card from wallet  \n\\- card_payment: Payment made with virtual card  \n\\- card_refund: Refund from deactivated card"
+					},
+					"response": [
+						{
+							"name": "Create Transaction Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"type\": \"wallet_topup\",\r\n  \"amount\": 10000,\r\n  \"payment_method\": \"MTN\",\r\n  \"description\": \"Wallet top-up via MTN Mobile Money\",\r\n  \"merchant_name\": \"MTN Cameroon\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/transactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"transactions"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "583"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"247-e3zre1R+Br7qphKTaVXv76D3z1U\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 09:46:58 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"message\": \"Transaction created successfully\",\n    \"data\": {\n        \"transaction\": {\n            \"user_id\": {\n                \"_id\": \"692427ac25d6f9fdde54179e\",\n                \"first_name\": \"Samantha\",\n                \"last_name\": \"Ngong\",\n                \"email\": \"samanthank38@gmail.com\"\n            },\n            \"wallet_id\": \"692427ac25d6f9fdde5417a0\",\n            \"type\": \"wallet_topup\",\n            \"amount\": 10000,\n            \"currency\": \"XAF\",\n            \"status\": \"pending\",\n            \"payment_method\": \"MTN\",\n            \"reference_id\": \"TXN-20251124-S0S4EXZ0\",\n            \"description\": \"Wallet top-up via MTN Mobile Money\",\n            \"merchant_name\": \"MTN Cameroon\",\n            \"_id\": \"6924299295810c1caa88984b\",\n            \"createdAt\": \"2025-11-24T09:46:58.214Z\",\n            \"updatedAt\": \"2025-11-24T09:46:58.214Z\",\n            \"__v\": 0\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get All Transactions",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}/transactions?page=1&limit=20&type=wallet_topup&status=completed&payment_method=MTN&start_date=2025-11-01&end_date=2025-11-24&user_id=692427ac25d6f9fdde54179e",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "type",
+									"value": "wallet_topup"
+								},
+								{
+									"key": "status",
+									"value": "completed"
+								},
+								{
+									"key": "payment_method",
+									"value": "MTN"
+								},
+								{
+									"key": "start_date",
+									"value": "2025-11-01"
+								},
+								{
+									"key": "end_date",
+									"value": "2025-11-24"
+								},
+								{
+									"key": "user_id",
+									"value": "692427ac25d6f9fdde54179e"
+								}
+							]
+						},
+						"description": "Get transactions (user sees own, admin sees all)"
+					},
+					"response": [
+						{
+							"name": "Get All Transactions Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base_url}}/transactions?page=1&limit=20&type=wallet_topup&status=completed&payment_method=MTN&start_date=2025-11-01&end_date=2025-11-24&user_id=692427ac25d6f9fdde54179e",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"transactions"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "20"
+										},
+										{
+											"key": "type",
+											"value": "wallet_topup"
+										},
+										{
+											"key": "status",
+											"value": "completed"
+										},
+										{
+											"key": "payment_method",
+											"value": "MTN"
+										},
+										{
+											"key": "start_date",
+											"value": "2025-11-01"
+										},
+										{
+											"key": "end_date",
+											"value": "2025-11-24"
+										},
+										{
+											"key": "user_id",
+											"value": "692427ac25d6f9fdde54179e"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "136"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"88-Jd08VGQWWHU+u/03E9/krLaF3ks\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 09:57:05 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"transactions\": [],\n        \"pagination\": {\n            \"currentPage\": 1,\n            \"totalPages\": 0,\n            \"totalTransactions\": 0,\n            \"transactionsPerPage\": 20\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Single Transaction",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/transactions/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transactions",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "6924299295810c1caa88984b"
+								}
+							]
+						},
+						"description": "Get specific transaction details"
+					},
+					"response": [
+						{
+							"name": "Get Single Transaction Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/transactions/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"transactions",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "6924299295810c1caa88984b"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "538"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"21a-WYK7LtSeX7TU6Cp0Lxe3sNm7AGc\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 10:01:43 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"transaction\": {\n            \"_id\": \"6924299295810c1caa88984b\",\n            \"user_id\": {\n                \"_id\": \"692427ac25d6f9fdde54179e\",\n                \"first_name\": \"Samantha\",\n                \"last_name\": \"Ngong\",\n                \"email\": \"samanthank38@gmail.com\"\n            },\n            \"wallet_id\": \"692427ac25d6f9fdde5417a0\",\n            \"type\": \"wallet_topup\",\n            \"amount\": 10000,\n            \"currency\": \"XAF\",\n            \"status\": \"pending\",\n            \"payment_method\": \"MTN\",\n            \"reference_id\": \"TXN-20251124-S0S4EXZ0\",\n            \"description\": \"Wallet top-up via MTN Mobile Money\",\n            \"merchant_name\": \"MTN Cameroon\",\n            \"createdAt\": \"2025-11-24T09:46:58.214Z\",\n            \"updatedAt\": \"2025-11-24T09:46:58.214Z\",\n            \"__v\": 0\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get User Transaction (Admin Only)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/transactions/user/:userId?page=1&limit=20&type=wallet_topup&status=completed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transactions",
+								"user",
+								":userId"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "type",
+									"value": "wallet_topup"
+								},
+								{
+									"key": "status",
+									"value": "completed"
+								}
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "692427ac25d6f9fdde54179e"
+								}
+							]
+						},
+						"description": "Get all transactions for a specific user"
+					},
+					"response": [
+						{
+							"name": "Get User Transaction Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/transactions/user/:userId?page=1&limit=20&type=wallet_topup&status=completed",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"transactions",
+										"user",
+										":userId"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "20"
+										},
+										{
+											"key": "type",
+											"value": "wallet_topup"
+										},
+										{
+											"key": "status",
+											"value": "completed"
+										}
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": "692427ac25d6f9fdde54179e"
+										}
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "81"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"51-OaiYv74cCy1+jui49LrxMV4RgH4\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 10:05:34 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. This resource requires 'admin' role.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Transaction Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"status\": \"completed\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/transactions/:id/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transactions",
+								":id",
+								"status"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "6924299295810c1caa88984b"
+								}
+							]
+						},
+						"description": "Updates the status of a transaction.\n\nValid statuses: pending, completed, failed, cancelled"
+					},
+					"response": [
+						{
+							"name": "Update Transaction Status Response",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"status\": \"completed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/transactions/:id/status",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"transactions",
+										":id",
+										"status"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "6924299295810c1caa88984b"
+										}
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "81"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"51-OaiYv74cCy1+jui49LrxMV4RgH4\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 24 Nov 2025 10:07:42 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. This resource requires 'admin' role.\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "System",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"health"
+							]
+						},
+						"description": "Verify API server and database connectivity status"
+					},
+					"response": [
+						{
+							"name": "Health Check",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/health",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"health"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "85"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"55-AUliE/QeKiXTXTgIoyefkGTuTUc\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 20 Nov 2025 17:35:24 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"message\": \"Server is running\",\n    \"timestamp\": \"2025-11-20T17:35:24.903Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "API Root",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								""
+							]
+						},
+						"description": "Get API information and available endpoints"
+					},
+					"response": [
+						{
+							"name": "API Root",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "213"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"d5-E20wD8E6I8LkR5FEQEC4y94OJ34\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 20 Nov 2025 17:35:37 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"message\": \"Virtual Payment Platform API\",\n    \"version\": \"2.0.0\",\n    \"database\": \"MongoDB\",\n    \"endpoints\": {\n        \"auth\": \"/v1/api/auth\",\n        \"users\": \"/v1/api/users\",\n        \"transactions\": \"/v1/api/transactions\",\n        \"health\": \"/health\"\n    }\n}"
+						}
+					]
+				}
+			]
+		}
+	]
+}

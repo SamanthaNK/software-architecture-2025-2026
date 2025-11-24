@@ -1,8 +1,9 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config();
-
+const dotenv = require('dotenv');
 const connectDB = require('./src/config/database');
+
+dotenv.config();
 
 // Import routes
 const authRoutes = require('./src/routes/authRoutes');
@@ -24,17 +25,35 @@ app.use((req, res, next) => {
     next();
 });
 
-// Routes
-app.use('/v1/api/auth', authRoutes);
-app.use('/v1/api/users', userRoutes);
-app.use('/v1/api/transactions', transactionRoutes);
-
 // Health check endpoint
 app.get('/health', (req, res) => {
     res.status(200).json({
         success: true,
         message: 'Server is running',
         timestamp: new Date().toISOString()
+    });
+});
+
+// Routes
+app.use('/v1/api/auth', authRoutes);
+app.use('/v1/api/users', userRoutes);
+app.use('/v1/api/transactions', transactionRoutes);
+
+// 404 handler
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: `Route ${req.originalUrl} not found`
+    });
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+    console.error('Global error:', err);
+    res.status(err.status || 500).json({
+        success: false,
+        message: err.message || 'Internal server error',
+        error: process.env.NODE_ENV === 'development' ? err.stack : undefined,
     });
 });
 
@@ -54,23 +73,6 @@ app.get('/', (req, res) => {
     });
 });
 
-// 404 handler
-app.use((req, res) => {
-    res.status(404).json({
-        success: false,
-        message: 'Route not found'
-    });
-});
-
-// Global error handler
-app.use((err, req, res, next) => {
-    console.error('Error:', err);
-    res.status(500).json({
-        success: false,
-        message: 'Internal server error'
-    });
-});
-
 // Start server
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
@@ -78,3 +80,5 @@ app.listen(PORT, () => {
     console.log(`Environment: ${process.env.NODE_ENV}`);
     console.log(`Database: MongoDB`);
 });
+
+module.exports = app;

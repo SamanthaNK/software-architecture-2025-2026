@@ -1,20 +1,24 @@
 const express = require('express');
+const { getAllUsers, getSingleUser, updateUserStatus, deleteUser } = require('../controllers/userController');
+const { protect } = require('../middleware/auth');
+const { authorize } = require('../middleware/roleCheck');
+
 const router = express.Router();
-const userController = require('../controllers/userController');
-const { authenticateToken } = require('../middleware/auth');
 
-// All user routes require authentication
-
-// GET /v1/api/users/profile - Get current user profile
-router.get('/profile', authenticateToken, userController.getProfile);
+// Apply to all routes below
+router.use(protect);
+router.use(authorize('admin'));
 
 // GET /v1/api/users - Get all users
-router.get('/', authenticateToken, userController.getAllUsers);
+router.get('/', getAllUsers);
 
 // GET /v1/api/users/:id - Get single user by ID
-router.get('/:id', authenticateToken, userController.getUserById);
+router.get('/:id', getSingleUser);
+
+// PATCH /v1/api/users/:id/status - Update user status
+router.patch('/:id/status', updateUserStatus);
 
 // DELETE /v1/api/users/:id - Delete user
-router.delete('/:id', authenticateToken, userController.deleteUser);
+router.delete('/:id', deleteUser);
 
 module.exports = router;
