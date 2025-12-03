@@ -1,5 +1,5 @@
 {
-  "name": "virtual-card-payment-platform",
+  "name": "virtual-card-payment-backend",
   "version": "1.0.0",
   "description": "Virtual Card Payment Platform for managing and processing virtual card transactions",
   "main": "server.js",
